@@ -1,0 +1,34 @@
+# dependencies
+node_modules/
+
+# build and coverage
+dist/
+build/
+coverage/
+
+# caches
+.cache/
+.parcel-cache/
+.turbo/
+.vite/
+.eslintcache
+*.tsbuildinfo
+.vitest/
+.pytest_cache/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# env
+.env
+.env.*
+!.env.example
+
+# editor/OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
