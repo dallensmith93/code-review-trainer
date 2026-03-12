@@ -1,7 +1,7 @@
 :root {
-  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
-  color: #dbeafe;
-  background: #0b1220;
+  font-family: "Cascadia Code", Consolas, monospace;
+  color: #d6deeb;
+  background: #0f172a;
 }
 
 * {
@@ -10,8 +10,7 @@
 
 body {
   margin: 0;
-  background: radial-gradient(circle at 15% 10%, #1e293b, #0b1220 60%);
-  min-height: 100vh;
+  background: #0b1220;
 }
 
 button,
@@ -20,98 +19,97 @@ select {
 }
 
 .app-shell {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   grid-template-rows: auto 1fr;
 }
 
 .app-header {
-  padding: 1rem 1.2rem;
-  border-bottom: 1px solid #263147;
-  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid #22324f;
+  padding: 0.95rem 1.1rem;
+  background: #111b2e;
 }
 
 .app-header h1 {
   margin: 0;
   font-size: 1.2rem;
-  color: #93c5fd;
+  color: #8bbcff;
 }
 
 .app-header p {
-  margin: 0.35rem 0 0;
-  font-size: 0.9rem;
-  color: #94a3b8;
+  margin: 0.4rem 0 0;
+  color: #92a4bf;
+  font-size: 0.88rem;
 }
 
 .app-main {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 0.8fr;
-  gap: 0.85rem;
   padding: 0.9rem;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 0.85fr;
+  gap: 0.9rem;
 }
 
 .panel {
-  border: 1px solid #263147;
-  border-radius: 10px;
-  background: rgba(15, 23, 42, 0.9);
-  box-shadow: 0 8px 24px rgba(2, 8, 23, 0.35);
-  padding: 0.85rem;
+  border: 1px solid #22324f;
+  border-radius: 8px;
+  background: #0f1a2d;
+  padding: 0.8rem;
   min-width: 0;
-}
-
-.panel h2 {
-  margin: 0;
-  font-size: 1rem;
 }
 
 .panel-header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
   gap: 0.5rem;
+  align-items: baseline;
 }
 
-.hint {
-  color: #67e8f9;
-  font-size: 0.85rem;
+.panel h2 {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.hint,
+.snippet-description,
+.empty {
+  color: #8aa0bf;
+  font-size: 0.84rem;
 }
 
 .snippet-description {
-  margin: 0.5rem 0 0.75rem;
-  color: #94a3b8;
-  font-size: 0.85rem;
+  margin: 0.45rem 0 0.7rem;
 }
 
 .code-surface {
-  border: 1px solid #2f3d59;
-  border-radius: 8px;
+  border: 1px solid #1f2e47;
+  border-radius: 7px;
   overflow: hidden;
 }
 
 .code-line {
   width: 100%;
-  border: none;
-  border-bottom: 1px solid #1f2a40;
-  background: #0f172a;
-  color: #dbeafe;
+  border: 0;
+  border-bottom: 1px solid #1b2940;
+  background: #0d1628;
+  color: #d6deeb;
   display: grid;
-  grid-template-columns: 44px 1fr auto;
-  gap: 0.7rem;
+  grid-template-columns: 46px 1fr auto;
+  gap: 0.6rem;
   align-items: center;
+  padding: 0.32rem 0.45rem;
   text-align: left;
-  padding: 0.35rem 0.45rem;
 }
 
 .code-line:hover {
-  background: #172036;
+  background: #122038;
 }
 
-.code-line.has-issue {
-  background: #13233f;
+.code-line.marked {
+  background: #172844;
 }
 
 .line-number {
-  color: #64748b;
+  color: #60789b;
   text-align: right;
 }
 
@@ -120,70 +118,54 @@ select {
   overflow-x: auto;
 }
 
-.line-markers {
+.line-tags {
   display: flex;
   gap: 0.25rem;
   min-height: 1.2rem;
 }
 
-.token-keyword {
-  color: #93c5fd;
-}
-
-.token-string {
-  color: #86efac;
-}
-
-.token-number {
-  color: #f0abfc;
-}
-
-.token-comment {
-  color: #64748b;
-}
-
-.review-panel .field {
-  margin-top: 0.8rem;
+.field {
   display: grid;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.field select {
+  border: 1px solid #2a3f62;
+  border-radius: 6px;
+  background: #0d1628;
+  color: #d6deeb;
+  padding: 0.35rem;
+}
+
+.tag-grid {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
 }
 
-.review-panel select {
-  background: #0f172a;
-  color: #dbeafe;
-  border: 1px solid #334155;
+.tag-grid button,
+.field-head button,
+.selected-list button {
+  border: 1px solid #2a3f62;
   border-radius: 6px;
-  padding: 0.4rem;
+  background: #14233b;
+  color: #d6deeb;
+  padding: 0.28rem 0.5rem;
 }
 
-.issue-types {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.issue-types button,
-.selected-header button,
-.selected-issues li button {
-  background: #1e293b;
-  color: #dbeafe;
-  border: 1px solid #334155;
-  border-radius: 6px;
-  padding: 0.3rem 0.5rem;
-}
-
-.issue-types button.active {
+.tag-grid button.active {
+  border-color: #2563eb;
   background: #1d4ed8;
-  border-color: #1d4ed8;
 }
 
-.selected-header {
+.field-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.selected-issues ul {
+.selected-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -191,73 +173,61 @@ select {
   gap: 0.4rem;
 }
 
-.selected-issues li {
+.selected-list li {
+  border: 1px solid #1f2e47;
+  border-radius: 6px;
+  background: #0d1628;
+  padding: 0.32rem;
   display: grid;
   grid-template-columns: auto auto 1fr;
   align-items: center;
   gap: 0.45rem;
-  background: #0f172a;
-  border: 1px solid #263147;
-  border-radius: 6px;
-  padding: 0.35rem;
 }
 
-.empty-state {
-  color: #64748b;
-  margin: 0.25rem 0 0;
-}
-
-.issue-marker {
+.line-marker {
   display: inline-block;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
   text-transform: uppercase;
-  padding: 0.15rem 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  padding: 0.14rem 0.45rem;
 }
 
-.issue-marker.compact {
+.line-marker.compact {
   padding: 0.08rem 0.35rem;
-  font-size: 0.66rem;
+  font-size: 0.62rem;
 }
 
-.issue-bug {
-  background: rgba(239, 68, 68, 0.15);
+.line-marker-performance {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.line-marker-memory {
+  background: rgba(239, 68, 68, 0.2);
   color: #fca5a5;
 }
 
-.issue-performance {
-  background: rgba(245, 158, 11, 0.15);
-  color: #fcd34d;
-}
-
-.issue-readability {
-  background: rgba(56, 189, 248, 0.15);
-  color: #7dd3fc;
-}
-
-.issue-security {
-  background: rgba(168, 85, 247, 0.15);
-  color: #d8b4fe;
+.line-marker-readability {
+  background: rgba(56, 189, 248, 0.2);
+  color: #67e8f9;
 }
 
 .score-panel {
-  display: grid;
   align-content: start;
-  gap: 0.45rem;
 }
 
-.score-number {
+.score-value {
+  margin: 0.35rem 0 0;
   font-size: 2.4rem;
-  margin: 0;
   color: #67e8f9;
   font-weight: 700;
 }
 
 .score-scale {
-  margin: -0.4rem 0 0.35rem;
-  color: #94a3b8;
+  margin: -0.35rem 0 0.45rem;
+  color: #8aa0bf;
 }
 
 .score-panel dl {
@@ -269,25 +239,15 @@ select {
 .score-panel dl div {
   display: flex;
   justify-content: space-between;
-  border-bottom: 1px solid #1f2a40;
+  border-bottom: 1px solid #1b2940;
   padding-bottom: 0.2rem;
-}
-
-.score-panel dt {
-  color: #94a3b8;
 }
 
 .score-panel dd {
   margin: 0;
 }
 
-.score-note {
-  color: #94a3b8;
-  font-size: 0.8rem;
-  line-height: 1.4;
-}
-
-@media (max-width: 1100px) {
+@media (max-width: 1120px) {
   .app-main {
     grid-template-columns: 1fr;
   }

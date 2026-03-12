@@ -2,82 +2,68 @@ import { useMemo, useState } from "react";
 import CodeViewer from "./components/CodeViewer";
 import ReviewPanel from "./components/ReviewPanel";
 import ScorePanel from "./components/ScorePanel";
-import {
-  badSnippets,
-  getSnippetById,
-  issueTypes,
-  type BadSnippet,
-  type IssueType,
-} from "./data/badSnippets";
-import { toggleIssueSelection, type UserIssueSelection } from "./engine/reviewEngine";
+import { getSnippetById, issueTypes, snippets, type IssueType } from "./data/snippets";
 import { scoreReview } from "./engine/scoring";
-
-function getInitialSnippet(): BadSnippet {
-  return badSnippets[0];
-}
+import { toggleMarkedIssue, type MarkedIssue } from "./engine/review";
 
 export default function App() {
-  const [activeSnippetId, setActiveSnippetId] = useState(getInitialSnippet().id);
+  const [activeSnippetId, setActiveSnippetId] = useState(snippets[0].id);
   const [activeIssueType, setActiveIssueType] = useState<IssueType>(issueTypes[0]);
-  const [selectionsBySnippet, setSelectionsBySnippet] = useState<Record<string, UserIssueSelection[]>>({});
+  const [selectedBySnippet, setSelectedBySnippet] = useState<Record<string, MarkedIssue[]>>({});
 
-  const activeSnippet = getSnippetById(activeSnippetId) ?? getInitialSnippet();
-  const activeSelections = selectionsBySnippet[activeSnippet.id] ?? [];
+  const activeSnippet = getSnippetById(activeSnippetId) ?? snippets[0];
+  const selected = selectedBySnippet[activeSnippet.id] ?? [];
 
-  const score = useMemo(() => scoreReview(activeSnippet, activeSelections), [activeSelections, activeSnippet]);
+  const score = useMemo(() => scoreReview(activeSnippet, selected), [activeSnippet, selected]);
 
-  const handleToggleLine = (line: number) => {
-    setSelectionsBySnippet((previous) => {
-      const current = previous[activeSnippet.id] ?? [];
-      const next = toggleIssueSelection(current, { line, type: activeIssueType });
-      return { ...previous, [activeSnippet.id]: next };
+  const toggleLine = (line: number) => {
+    setSelectedBySnippet((current) => {
+      const existing = current[activeSnippet.id] ?? [];
+      return {
+        ...current,
+        [activeSnippet.id]: toggleMarkedIssue(existing, { line, type: activeIssueType }),
+      };
     });
-  };
-
-  const handleRemoveSelection = (selection: UserIssueSelection) => {
-    setSelectionsBySnippet((previous) => {
-      const current = previous[activeSnippet.id] ?? [];
-      const next = current.filter(
-        (item) => !(item.line === selection.line && item.type === selection.type)
-      );
-      return { ...previous, [activeSnippet.id]: next };
-    });
-  };
-
-  const handleClearSelections = () => {
-    setSelectionsBySnippet((previous) => ({ ...previous, [activeSnippet.id]: [] }));
   };
 
   return (
     <div className="app-shell">
       <header className="app-header">
-        <div>
-          <h1>Code Review Trainer</h1>
-          <p>Click line numbers and tag issues like a real review workflow.</p>
-        </div>
+        <h1>Code Review Trainer</h1>
+        <p>Click a line to flag an issue and practice spotting bad code.</p>
       </header>
 
       <main className="app-main">
         <CodeViewer
           snippet={activeSnippet}
           activeIssueType={activeIssueType}
-          selections={activeSelections}
-          onToggleLine={handleToggleLine}
+          selected={selected}
+          onToggleLine={toggleLine}
         />
-
         <ReviewPanel
-          snippets={badSnippets}
-          activeSnippetId={activeSnippet.id}
-          onChangeSnippet={setActiveSnippetId}
+          snippets={snippets}
           issueTypes={issueTypes}
+          activeSnippetId={activeSnippet.id}
           activeIssueType={activeIssueType}
-          onChangeIssueType={setActiveIssueType}
-          selections={activeSelections}
-          onRemoveSelection={handleRemoveSelection}
-          onClearSelections={handleClearSelections}
+          selected={selected}
+          onSnippetChange={setActiveSnippetId}
+          onIssueTypeChange={setActiveIssueType}
+          onClear={() => {
+            setSelectedBySnippet((current) => ({ ...current, [activeSnippet.id]: [] }));
+          }}
+          onRemove={(issue) => {
+            setSelectedBySnippet((current) => {
+              const existing = current[activeSnippet.id] ?? [];
+              return {
+                ...current,
+                [activeSnippet.id]: existing.filter(
+                  (item) => !(item.line === issue.line && item.type === issue.type)
+                ),
+              };
+            });
+          }}
         />
-
-        <ScorePanel score={score} />
+        <ScorePanel result={score} />
       </main>
     </div>
   );

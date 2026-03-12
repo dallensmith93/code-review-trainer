@@ -1,38 +1,34 @@
 import type { ScoreResult } from "../engine/scoring";
 
 type ScorePanelProps = {
-  score: ScoreResult;
+  result: ScoreResult;
 };
 
-export default function ScorePanel({ score }: ScorePanelProps) {
+export default function ScorePanel({ result }: ScorePanelProps) {
   return (
     <aside className="panel score-panel">
       <h2>Score</h2>
-      <p className="score-number">{score.score}</p>
-      <p className="score-scale">out of 100</p>
+      <p className="score-value">{result.score}</p>
+      <p className="score-scale">/ 100</p>
 
       <dl>
         <div>
-          <dt>Matched</dt>
-          <dd>{score.truePositives}</dd>
+          <dt>Correct Issues</dt>
+          <dd>{result.correctIssuesFound}</dd>
         </div>
         <div>
-          <dt>False Positives</dt>
-          <dd>{score.falsePositives}</dd>
+          <dt>Incorrect Flags</dt>
+          <dd>{result.incorrectFlags}</dd>
         </div>
         <div>
           <dt>Missed</dt>
-          <dd>{score.missedIssues}</dd>
+          <dd>{result.missedIssues}</dd>
         </div>
         <div>
-          <dt>Expected</dt>
-          <dd>{score.expectedIssues}</dd>
+          <dt>Total Issues</dt>
+          <dd>{result.totalIssues}</dd>
         </div>
       </dl>
-
-      <p className="score-note">
-        Higher score means your selected line/type tags match the reference review more closely.
-      </p>
     </aside>
   );
 }

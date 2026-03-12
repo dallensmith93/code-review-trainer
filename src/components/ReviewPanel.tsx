@@ -1,37 +1,37 @@
-import type { BadSnippet, IssueType } from "../data/badSnippets";
-import type { UserIssueSelection } from "../engine/reviewEngine";
-import IssueMarker from "./IssueMarker";
+import type { IssueType, Snippet } from "../data/snippets";
+import type { MarkedIssue } from "../engine/review";
+import LineMarker from "./LineMarker";
 
 type ReviewPanelProps = {
-  snippets: BadSnippet[];
-  activeSnippetId: string;
-  onChangeSnippet: (id: string) => void;
+  snippets: Snippet[];
   issueTypes: IssueType[];
+  activeSnippetId: string;
   activeIssueType: IssueType;
-  onChangeIssueType: (type: IssueType) => void;
-  selections: UserIssueSelection[];
-  onRemoveSelection: (selection: UserIssueSelection) => void;
-  onClearSelections: () => void;
+  selected: MarkedIssue[];
+  onSnippetChange: (id: string) => void;
+  onIssueTypeChange: (type: IssueType) => void;
+  onClear: () => void;
+  onRemove: (issue: MarkedIssue) => void;
 };
 
 export default function ReviewPanel({
   snippets,
-  activeSnippetId,
-  onChangeSnippet,
   issueTypes,
+  activeSnippetId,
   activeIssueType,
-  onChangeIssueType,
-  selections,
-  onRemoveSelection,
-  onClearSelections,
+  selected,
+  onSnippetChange,
+  onIssueTypeChange,
+  onClear,
+  onRemove,
 }: ReviewPanelProps) {
   return (
     <section className="panel review-panel">
-      <h2>Review Controls</h2>
+      <h2>Review Panel</h2>
 
       <label className="field">
         <span>Snippet</span>
-        <select value={activeSnippetId} onChange={(event) => onChangeSnippet(event.target.value)}>
+        <select value={activeSnippetId} onChange={(event) => onSnippetChange(event.target.value)}>
           {snippets.map((snippet) => (
             <option key={snippet.id} value={snippet.id}>
               {snippet.title}
@@ -42,13 +42,13 @@ export default function ReviewPanel({
 
       <div className="field">
         <span>Issue Type</span>
-        <div className="issue-types">
+        <div className="tag-grid">
           {issueTypes.map((type) => (
             <button
               key={type}
               type="button"
               className={type === activeIssueType ? "active" : ""}
-              onClick={() => onChangeIssueType(type)}
+              onClick={() => onIssueTypeChange(type)}
             >
               {type}
             </button>
@@ -56,23 +56,22 @@ export default function ReviewPanel({
         </div>
       </div>
 
-      <div className="field selected-issues">
-        <div className="selected-header">
-          <span>Marked Issues</span>
-          <button type="button" onClick={onClearSelections} disabled={selections.length === 0}>
+      <div className="field">
+        <div className="field-head">
+          <span>Marked Lines</span>
+          <button type="button" onClick={onClear} disabled={selected.length === 0}>
             Clear
           </button>
         </div>
-
-        {selections.length === 0 ? (
-          <p className="empty-state">No issues marked yet.</p>
+        {selected.length === 0 ? (
+          <p className="empty">No lines marked.</p>
         ) : (
-          <ul>
-            {selections.map((selection) => (
-              <li key={`${selection.line}-${selection.type}`}>
-                <span>Line {selection.line}</span>
-                <IssueMarker type={selection.type} />
-                <button type="button" onClick={() => onRemoveSelection(selection)}>
+          <ul className="selected-list">
+            {selected.map((issue) => (
+              <li key={`${issue.line}-${issue.type}`}>
+                <span>Line {issue.line}</span>
+                <LineMarker type={issue.type} />
+                <button type="button" onClick={() => onRemove(issue)}>
                   Remove
                 </button>
               </li>
